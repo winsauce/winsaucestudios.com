@@ -113,8 +113,8 @@ a:hover { color: #ffd766; }
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 120px 32px 64px;
-  gap: 120px;
+  padding: 96px 32px 64px;
+  gap: 88px;
 }
 
 .brand {
@@ -157,28 +157,33 @@ a:hover { color: #ffd766; }
 .game {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   border: 1px solid #222a32;
-  padding: 24px;
   background: #131a20;
   transition: border-color 0.15s;
 }
 
-.game:hover { border-color: #c8401f; }
+.game:has(.game-art[href]:hover) { border-color: #c8401f; }
 
 .game-art {
-  aspect-ratio: 16 / 10;
+  display: block;
+  aspect-ratio: 1200 / 630;
   background: #0b0e11;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #1d252d;
+  border-bottom: 1px solid #222a32;
 }
 
-.game-art-placeholder {
-  font-size: 12px;
-  color: #3a434e;
-  letter-spacing: 1px;
+.game-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.game-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
 }
 
 .game-meta {
@@ -188,16 +193,71 @@ a:hover { color: #ffd766; }
 }
 
 .game-title {
+  margin: 0;
   font-family: 'Silkscreen';
   font-size: 15px;
+  font-weight: 400;
   color: #f2ede4;
   letter-spacing: 1px;
 }
 
 .game-desc {
+  margin: 0;
   font-size: 13px;
   color: #7d8894;
   line-height: 1.5;
+}
+
+.game-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  font-family: 'Silkscreen';
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.store {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #2c3742;
+  background: #0b0e11;
+  color: #f2ede4;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.store:hover { border-color: #c8401f; color: #f5c33b; }
+
+.store:not([href]) {
+  flex-direction: column;
+  gap: 4px;
+  border-color: #1d252d;
+  background: none;
+  color: #4d5560;
+}
+
+.store:not([href])::after {
+  content: 'Soon';
+  font-size: 9px;
+  color: #c8401f;
+}
+
+.more { flex-basis: 100%; }
+.more::after { content: ' >'; }
+.more:not([href]) { display: none; }
+
+a:focus-visible {
+  outline: 2px solid #f5c33b;
+  outline-offset: 2px;
 }
 
 .footer {
@@ -222,4 +282,11 @@ a:hover { color: #ffd766; }
   width: 4px;
   height: 4px;
   background: #c8401f;
+}
+
+@media (max-width: 480px) {
+  .content {
+    padding: 80px 20px 48px;
+    gap: 64px;
+  }
 }
